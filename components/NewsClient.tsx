@@ -22,6 +22,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+// Article photos are EFFORT's own field photos (R2), resized and cached by Cloudflare (/cdn-cgi/image).
 export default function NewsClient() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -57,7 +58,7 @@ Key Impact Milestones:
       date: "August 2026",
       author: "Program Lead (IPM & Crop Science)",
       readTime: "5 min read",
-      image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=800",
+      image: "/cdn-cgi/image/width=800,quality=75,format=auto/https://pub-3a2ecc74fc3b46b18016c7ea063fe834.r2.dev/website/programs/completed/dsr-punjab-haryana-mp-up/00-cover-Spreading-happiness-DSR---Activity-photos---23-.jpeg",
       featured: true,
     },
     {
@@ -77,7 +78,7 @@ Intervention Highlights:
       date: "July 2026",
       author: "Senior Hydrologist & Watershed Lead",
       readTime: "6 min read",
-      image: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&q=80&w=800",
+      image: "/cdn-cgi/image/width=800,quality=75,format=auto/https://pub-3a2ecc74fc3b46b18016c7ea063fe834.r2.dev/website/programs/completed/millepede-watershed/MPT-with-full-of-water.jpg",
       featured: false,
     },
     {
@@ -97,7 +98,7 @@ Key Achievements:
       date: "June 2026",
       author: "Child Welfare Director",
       readTime: "4 min read",
-      image: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&q=80&w=800",
+      image: "/cdn-cgi/image/width=800,quality=75,format=auto/https://pub-3a2ecc74fc3b46b18016c7ea063fe834.r2.dev/website/programs/category-covers/child/05.10.11-026.jpg",
       featured: false,
     },
     {
@@ -111,7 +112,7 @@ Key Achievements:
       date: "May 2026",
       author: "Head of Corporate Alliances",
       readTime: "3 min read",
-      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800",
+      image: "/cdn-cgi/image/width=800,quality=75,format=auto/https://pub-3a2ecc74fc3b46b18016c7ea063fe834.r2.dev/website/programs/ongoing/reliance-foundation/00-cover-WhatsApp-Image-2024-12-16-at-12.04.03.jpeg",
       featured: false,
     },
     {
@@ -125,7 +126,7 @@ Key Achievements:
       date: "April 2026",
       author: "FPO Ecosystem Specialist",
       readTime: "5 min read",
-      image: "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=800",
+      image: "/cdn-cgi/image/width=800,quality=75,format=auto/https://pub-3a2ecc74fc3b46b18016c7ea063fe834.r2.dev/website/programs/ongoing/fpo-promotion-nabard/FPOs.jpg",
       featured: false,
     },
   ];
