@@ -78,12 +78,12 @@ export const processChips: string[] = [
   "NITI Aayog DARPAN Compliant",
 ];
 
-export const partnershipSlides: { slug: string; title: string; desc: string }[] = [
-  { slug: "government", title: "Government", desc: "Working alongside government departments on ground-level implementation and reporting." },
-  { slug: "csr-partners", title: "CSR Partners", desc: "Delivering measurable, auditable outcomes for corporate CSR mandates." },
-  { slug: "educational-institutions", title: "Educational & Research Institutions", desc: "Collaborating with universities and colleges on research and field programs." },
-  { slug: "international-organizations", title: "International Organizations", desc: "Aligning with global development frameworks and cross-border initiatives." },
-  { slug: "foundations", title: "Foundations", desc: "Partnering with grant-making foundations on long-term, outcome-driven funding." },
+export const partnershipSlides: { slug: string; title: string; desc: string; points: string[] }[] = [
+  { slug: "government", title: "Government", desc: "Working alongside government departments on ground-level implementation and reporting.", points: ["Scheme implementation at village level","Convergence with line departments","Timely physical & financial reporting"] },
+  { slug: "csr-partners", title: "CSR Partners", desc: "Delivering measurable, auditable outcomes for corporate CSR mandates.", points: ["Schedule VII aligned project design","Geo-tagged progress & photo evidence","Audited utilisation certificates"] },
+  { slug: "educational-institutions", title: "Educational & Research Institutions", desc: "Collaborating with universities and colleges on research and field programs.", points: ["Field sites for research & trials","Student internships & field exposure","Joint studies with farming communities"] },
+  { slug: "international-organizations", title: "International Organizations", desc: "Aligning with global development frameworks and cross-border initiatives.", points: ["SDG-aligned results frameworks","FCRA-compliant fund management","Baseline, midline & endline studies"] },
+  { slug: "foundations", title: "Foundations", desc: "Partnering with grant-making foundations on long-term, outcome-driven funding.", points: ["Multi-year, outcome-based programmes","Community ownership through FPOs & SHGs","Transparent annual impact reporting"] },
 ];
 
 export const partnershipStats: { label: string; value: string; desc: string }[] = [

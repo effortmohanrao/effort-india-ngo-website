@@ -56,7 +56,6 @@ import {
 
 export type HomeMedia = {
   hero: string | null;
-  partnerships: (string | null)[]; // same order as partnershipSlides
   testimonials: (string | null)[]; // same order as voiceStories
 };
 
@@ -454,7 +453,7 @@ export default function HomePage({ media }: { media: HomeMedia }) {
         </div>
       </section>
 
-      {/* ===== 5. GOVERNMENT & INSTITUTIONAL PARTNERSHIPS (premium: ivory + photo showcase) ===== */}
+      {/* ===== 5. GOVERNMENT & INSTITUTIONAL PARTNERSHIPS (premium: ivory + category showcase, no photos) ===== */}
       <section id="partnerships" data-keep-motion className="relative isolate overflow-hidden bg-[#fbf8f0] scroll-mt-28">
         <div aria-hidden className="pointer-events-none absolute -top-32 -right-32 w-[45vw] aspect-square -z-10 rounded-full bg-[radial-gradient(circle,rgba(212,160,23,0.14),transparent_65%)] lux-drift-b" />
         <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-40 w-[45vw] aspect-square -z-10 rounded-full bg-[radial-gradient(circle,rgba(16,120,80,0.10),transparent_65%)] lux-drift-a" />
@@ -492,7 +491,7 @@ export default function HomePage({ media }: { media: HomeMedia }) {
             </Reveal>
 
             <Reveal delay={150} className="lg:col-span-7 min-w-0">
-              <PartnershipShowcase slides={partnershipSlides.map((s, i) => ({ ...s, image: media.partnerships[i] }))} />
+              <PartnershipShowcase slides={partnershipSlides} />
             </Reveal>
           </div>
 

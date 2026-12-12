@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import GetInvolvedClient from "@/components/GetInvolvedClient";
 import { listR2Objects, publicUrlFor } from "@/lib/r2";
 
-// Rendered on request (photo lists come from R2 with a 60-second cache — see lib/r2.ts),
-// so the Cloudflare build never needs the R2 keys.
-export const dynamic = "force-dynamic";
+// Pre-built and cached; refreshed in the background at most every 60 seconds.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Get Involved, CSR Partnerships & Volunteering | EFFORT NGO",

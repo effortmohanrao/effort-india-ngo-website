@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { Landmark, Building2, GraduationCap, Globe2, Award } from "lucide-react";
+import { Landmark, Building2, GraduationCap, Globe2, Award, CheckCircle2 } from "lucide-react";
 
-type Slide = { slug: string; title: string; desc: string; image: string | null };
+type Slide = { slug: string; title: string; desc: string; points: string[] };
 
 const icons = [Landmark, Building2, GraduationCap, Globe2, Award];
 const INTERVAL = 5500;
 
-// Five partner categories: large photo stage with crossfade + slow zoom, auto-advancing tabs
-// with a gold progress bar. Pauses on hover/focus and when scrolled out of view.
+// Five partner categories: a deep-green stage (no photos) with a large gold emblem, the category
+// and what EFFORT offers it; auto-advancing tabs with a gold progress bar. Pauses on hover/focus
+// and when scrolled out of view.
 export default function PartnershipShowcase({ slides }: { slides: Slide[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -44,51 +44,46 @@ export default function PartnershipShowcase({ slides }: { slides: Slide[] }) {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      {/* Photo stage */}
-      <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-[28px] overflow-hidden bg-[#062619] shadow-[0_40px_80px_-35px_rgba(6,38,25,0.8)] ring-1 ring-amber-500/30">
-        {slides.map((s, i) =>
-          s.image ? (
-            <div
-              key={s.slug}
-              aria-hidden={i !== active}
-              className={`absolute inset-0 transition-opacity duration-1000 ${i === active ? "opacity-100" : "opacity-0"}`}
-            >
-              <Image
-                src={s.image}
-                alt={s.title}
-                fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className={`object-cover transition-transform ease-out ${i === active ? "scale-110 duration-[6000ms]" : "scale-100 duration-0"}`}
-              />
-            </div>
-          ) : null
-        )}
-        <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#03140d]/95 via-[#03140d]/30 to-transparent" />
-        <div className="absolute top-4 left-4 sm:top-5 sm:left-5 inline-flex items-center gap-2 rounded-full bg-[#03140d]/70 border border-amber-300/40 px-3 py-1.5 text-xs font-bold text-amber-200 backdrop-blur-sm">
+      {/* Category stage — no photos */}
+      <div className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0b3d2a] via-[#062619] to-[#03140d] text-white shadow-[0_40px_80px_-35px_rgba(6,38,25,0.8)] ring-1 ring-amber-500/30 min-h-[22rem] sm:min-h-[25rem]">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] bg-[radial-gradient(#f7d774_1px,transparent_1px)] [background-size:22px_22px]" />
+        <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 w-80 aspect-square -z-10 rounded-full bg-[radial-gradient(circle,rgba(212,160,23,0.28),transparent_65%)] lux-drift-b" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-20 w-72 aspect-square -z-10 rounded-full bg-[radial-gradient(circle,rgba(16,120,80,0.35),transparent_65%)] lux-drift-a" />
+        <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-amber-300/70 to-transparent" />
+
+        {/* Large faded emblem */}
+        <CurrentIcon key={`bg-${current.slug}`} aria-hidden className="lux-rise pointer-events-none absolute -right-6 bottom-0 sm:right-6 sm:bottom-6 w-44 h-44 sm:w-60 sm:h-60 -z-10 text-amber-300/10" strokeWidth={1} />
+
+        <div className="absolute top-5 right-5 inline-flex items-center gap-2 rounded-full bg-[#03140d]/70 border border-amber-300/40 px-3 py-1.5 text-xs font-bold text-amber-200">
           {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
         </div>
 
-        <div key={current.slug} className="hidden sm:block absolute inset-x-0 bottom-0 p-8 text-white">
-          <div className="lux-rise flex items-center gap-3">
-            <span className="w-11 h-11 rounded-full bg-gradient-to-br from-[#f7d774] to-[#b8860b] flex items-center justify-center shadow-lg shrink-0">
-              <CurrentIcon className="w-5 h-5 text-[#062619]" />
+        <div key={current.slug} className="relative p-6 sm:p-10">
+          <span className="lux-rise inline-flex w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-[2px] bg-gradient-to-br from-[#fff3c4] via-[#d4a017] to-[#7a5a12]">
+            <span className="w-full h-full rounded-[14px] bg-[#062619] flex items-center justify-center">
+              <CurrentIcon className="w-7 h-7 sm:w-8 sm:h-8 text-amber-300" />
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold">{current.title}</h3>
-          </div>
-          <p className="lux-rise mt-3 max-w-xl text-sm sm:text-base text-emerald-50/85 leading-relaxed" style={{ animationDelay: "120ms" }}>
+          </span>
+          <p className="lux-rise mt-5 text-xs font-extrabold uppercase tracking-[0.2em] text-amber-300/90" style={{ animationDelay: "60ms" }}>
+            Partner with EFFORT
+          </p>
+          <h3 className="lux-rise mt-2 text-2xl sm:text-4xl font-extrabold leading-tight" style={{ animationDelay: "100ms" }}>
+            {current.title}
+          </h3>
+          <p className="lux-rise mt-3 max-w-xl text-sm sm:text-base text-emerald-50/85 leading-relaxed" style={{ animationDelay: "160ms" }}>
             {current.desc}
           </p>
-        </div>
-      </div>
-
-      {/* Phone caption: below the photo so it never covers text printed on the image */}
-      <div key={`m-${current.slug}`} className="sm:hidden mt-4 flex items-start gap-3">
-        <span className="w-10 h-10 rounded-full bg-gradient-to-br from-[#f7d774] to-[#b8860b] flex items-center justify-center shrink-0">
-          <CurrentIcon className="w-5 h-5 text-[#062619]" />
-        </span>
-        <div className="lux-rise">
-          <h3 className="text-xl font-extrabold text-[#14120c]">{current.title}</h3>
-          <p className="mt-1 text-sm text-[#5a5240] leading-relaxed">{current.desc}</p>
+          <ul className="mt-6 grid gap-2.5 sm:gap-3 max-w-xl">
+            {current.points.map((p, i) => (
+              <li
+                key={p}
+                className="lux-rise flex items-start gap-3 rounded-xl bg-white/[0.06] border border-white/10 px-4 py-3 text-sm sm:text-[15px] font-semibold text-emerald-50"
+                style={{ animationDelay: `${220 + i * 80}ms` }}
+              >
+                <CheckCircle2 className="w-5 h-5 shrink-0 text-amber-300" /> {p}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

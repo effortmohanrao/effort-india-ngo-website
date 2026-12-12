@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import HomePage, { type HomeMedia } from "@/components/home/HomePage";
 import { listR2Objects, publicUrlFor } from "@/lib/r2";
-import { partnershipSlides, voiceStories } from "@/components/home/homeData";
+import { voiceStories } from "@/components/home/homeData";
 
 // Cache the rendered page for 60s so visitors get an instant response instead of waiting on
 // Cloudflare R2 for every request. New images in R2 still appear within a minute.
-// Rendered on request (photo lists come from R2 with a 60-second cache — see lib/r2.ts),
-// so the Cloudflare build never needs the R2 keys.
-export const dynamic = "force-dynamic";
+// Pre-built and cached; refreshed in the background at most every 60 seconds.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.effortindia.org" },
@@ -28,12 +27,11 @@ async function firstImage(prefix: string): Promise<string | null> {
 }
 
 async function loadMedia(): Promise<HomeMedia> {
-  const [hero, partnerships, testimonials] = await Promise.all([
+  const [hero, testimonials] = await Promise.all([
     firstImage("homepage/hero-section"),
-    Promise.all(partnershipSlides.map((s) => firstImage(`homepage/partnerships/${s.slug}`))),
     Promise.all(voiceStories.map((s) => firstImage(`homepage/testimonials/${s.slug}`))),
   ]);
-  return { hero, partnerships, testimonials };
+  return { hero, testimonials };
 }
 
 export default async function Home() {
