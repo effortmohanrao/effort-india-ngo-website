@@ -2,12 +2,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
   "name": "effort-india-website",
+  "account_id": "a70113bd52e5064695a6fffd3d23de32",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // The live domains (attached 12 Dec 2026; Vercel records removed).
+  "routes": [
+    { "pattern": "effortindia.org", "custom_domain": true },
+    { "pattern": "www.effortindia.org", "custom_domain": true }
+  ],
   "services": [
     // Self-reference, needed by the OpenNext cache. Must match "name" above.
     { "binding": "WORKER_SELF_REFERENCE", "service": "effort-india-website" }
