@@ -5,7 +5,9 @@ import { partnershipSlides, voiceStories } from "@/components/home/homeData";
 
 // Cache the rendered page for 60s so visitors get an instant response instead of waiting on
 // Cloudflare R2 for every request. New images in R2 still appear within a minute.
-export const revalidate = 60;
+// Rendered on request (photo lists come from R2 with a 60-second cache — see lib/r2.ts),
+// so the Cloudflare build never needs the R2 keys.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.effortindia.org" },

@@ -4,7 +4,9 @@ import { listR2Objects, publicUrlFor } from "@/lib/r2";
 import { programAlbums } from "@/lib/programAlbums";
 
 // Same caching approach as the Home page — avoids a live R2 round-trip on every visitor.
-export const revalidate = 60;
+// Rendered on request (photo lists come from R2 with a 60-second cache — see lib/r2.ts),
+// so the Cloudflare build never needs the R2 keys.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About Us",

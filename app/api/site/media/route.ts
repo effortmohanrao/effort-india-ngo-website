@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { listR2Objects, publicUrlFor } from "@/lib/r2";
 
+export const dynamic = "force-dynamic";
+
 // Public, read-only. Lists whatever images currently exist under website/{prefix}/ in R2.
 // Used by the live site to render whatever an admin has uploaded — no database involved,
 // the R2 folder itself is the source of truth.

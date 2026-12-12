@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import ContactClient from "@/components/ContactClient";
 import { listR2Objects, publicUrlFor } from "@/lib/r2";
 
-export const revalidate = 60;
+// Rendered on request (photo lists come from R2 with a 60-second cache — see lib/r2.ts),
+// so the Cloudflare build never needs the R2 keys.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact EFFORT NGO | Martur Headquarters & State Offices",

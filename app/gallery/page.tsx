@@ -5,7 +5,9 @@ import { programAlbums } from "@/lib/programAlbums";
 
 // Albums are listed on the server and cached for a minute, so the page arrives with its covers
 // instead of fetching 26 lists from the browser after load.
-export const revalidate = 60;
+// Rendered on request (photo lists come from R2 with a 60-second cache — see lib/r2.ts),
+// so the Cloudflare build never needs the R2 keys.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Field Photo Gallery & Project Albums | EFFORT NGO",

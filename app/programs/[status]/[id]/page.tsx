@@ -6,7 +6,9 @@ import { listR2Objects, publicUrlFor } from "@/lib/r2";
 
 // Caches each project page for 60s so opening one doesn't wait on a live Cloudflare round-trip
 // every time — the photos an admin uploads still show up within a minute.
-export const revalidate = 60;
+// Rendered on request (photo lists come from R2 with a 60-second cache — see lib/r2.ts),
+// so the Cloudflare build never needs the R2 keys.
+export const dynamic = "force-dynamic";
 
 function getList(status: string) {
   if (status === "completed") return completedProjects;

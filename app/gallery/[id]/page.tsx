@@ -3,12 +3,10 @@ import { programAlbums } from "@/lib/programAlbums";
 import AlbumDetailClient from "@/components/AlbumDetailClient";
 import { listR2Objects, publicUrlFor } from "@/lib/r2";
 
-export const revalidate = 60;
+// Rendered on request (photo lists come from R2 with a 60-second cache — see lib/r2.ts),
+// so the Cloudflare build never needs the R2 keys.
+export const dynamic = "force-dynamic";
 
-// Pre-build every album page so visitors get a cached page instead of a fresh render.
-export function generateStaticParams() {
-  return programAlbums.map((a) => ({ id: a.folder }));
-}
 
 export async function generateMetadata({
   params,
