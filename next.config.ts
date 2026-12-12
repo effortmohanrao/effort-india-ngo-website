@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Photos and logos are served from the public Cloudflare R2 bucket.
+    // Photos and logos are served from the public Cloudflare R2 bucket and resized/cached by
+    // Cloudflare Image Transformations (see lib/image-loader.ts).
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     qualities: [70, 75],
     remotePatterns: [new URL("https://pub-3a2ecc74fc3b46b18016c7ea063fe834.r2.dev/website/**")],
   },
