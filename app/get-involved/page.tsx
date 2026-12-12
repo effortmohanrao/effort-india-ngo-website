@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Curated field photos (the same set the About hero uses) for the hero and the form panel.
+// Curated field photos (the same set the About hero uses) for the hero and the call/email panel.
 async function fieldPhotos(): Promise<string[]> {
   try {
     const objs = await listR2Objects("website/about/hero/");

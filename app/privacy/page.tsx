@@ -3,7 +3,7 @@ import { ShieldCheck, Mail, Phone, MapPin, Sparkles } from "lucide-react";
 
 export const metadata = {
   title: "Privacy Policy & Terms",
-  description: "How EFFORT collects, uses, and protects information submitted through this website, and the terms governing its use.",
+  description: "How EFFORT collects, uses, and protects information you share with us, and the terms governing its use.",
 };
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
@@ -58,12 +58,11 @@ export default function PrivacyTerms() {
           </Section>
 
           <Section id="what-we-collect" title="2. What information we collect">
-            <p>We only collect information you choose to type into one of three forms on this site:</p>
-            <ul className="list-disc pl-5 space-y-1.5">
-              <li><b>Contact form</b> — name, email, phone, department/subject, and your message.</li>
-              <li><b>Careers form</b> — name, email, phone, college/institution, role applied for, portfolio link, and your statement.</li>
-              <li><b>Get Involved form</b> — name, email, phone, organization, role, sector/pathway of interest, location, message, and any skills you select.</li>
-            </ul>
+            <p>
+              This website has no forms and does not collect any personal information through its pages. If you
+              phone us on +91 99599 00081 or email contact@effortindia.org, we receive only what you choose to tell
+              us in that call or email.
+            </p>
             <p>
               We do not use cookies, analytics, or any visitor-tracking technology on this website today. If that
               ever changes, this policy will be updated before it does.
@@ -72,11 +71,9 @@ export default function PrivacyTerms() {
 
           <Section id="how-we-use" title="3. How we use it">
             <p>
-              Submitting one of these forms sends its contents directly by email to EFFORT&apos;s central desk
-              (contact@effortindia.org) so our team can respond to your enquiry, application, or partnership request.
-              That email is the only place your submission goes — this website does not save form
-              submissions in any database. We use your details solely to respond to you; we do not sell,
-              rent, or share them with third parties, and we won&apos;t add you to any mailing list without asking first.
+              When you call or email EFFORT&apos;s central desk (contact@effortindia.org), we use what you share
+              only to respond to your enquiry, application, or partnership request. We do not sell,
+              rent, or share it with third parties, and we won&apos;t add you to any mailing list without asking first.
             </p>
           </Section>
 
@@ -96,7 +93,6 @@ export default function PrivacyTerms() {
             <ul className="list-disc pl-5 space-y-1.5">
               <li><b>Vercel</b> — hosts and serves the website.</li>
               <li><b>Cloudflare R2</b> — stores project photos and other media shown on the site.</li>
-              <li><b>Resend</b> — delivers the Contact/Careers/Get Involved form emails described above.</li>
             </ul>
           </Section>
 

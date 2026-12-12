@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import {
   Mail,
@@ -10,7 +10,6 @@ import {
   Sparkles,
   ArrowRight,
   ShieldCheck,
-  Send,
   CheckCircle2,
   Copy,
   Check,
@@ -52,9 +51,6 @@ const goldBtn =
   "lux-sheen relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e9b949] via-[#f7d774] to-[#d4a017] text-[#062619] font-extrabold shadow-[0_12px_28px_-10px_rgba(212,160,23,0.8)] hover:-translate-y-0.5 transition-transform";
 const greenBtn =
   "lux-sheen relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0b3d2a] to-[#062619] text-amber-100 font-extrabold shadow-[0_12px_26px_-12px_rgba(6,38,25,0.8)] hover:-translate-y-0.5 transition-transform";
-const field =
-  "w-full px-4 py-3.5 rounded-2xl bg-[#fbf8f0] border-2 border-[#ece0c0] text-base sm:text-sm font-medium text-[#14120c] placeholder:text-[#a59a80] focus:outline-none focus:border-[#d4a017] focus:bg-white transition-colors";
-const label = "block text-xs font-extrabold uppercase tracking-wider text-[#3d3420] mb-2";
 
 async function copyText(value: string) {
   try {
@@ -76,46 +72,13 @@ async function copyText(value: string) {
 }
 
 export default function ContactClient({ photo = null }: { photo?: string | null }) {
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [refId, setRefId] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [copied, setCopied] = useState<"phone" | "email" | null>(null);
   const [showMap, setShowMap] = useState(false);
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    department: "CSR & Corporate Alliances",
-    subject: "",
-    message: "",
-  });
 
   const handleCopy = async (kind: "phone" | "email") => {
     await copyText(kind === "phone" ? PHONE : EMAIL);
     setCopied(kind);
     setTimeout(() => setCopied(null), 2000);
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setSubmitError(null);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formType: "contact", ...formData }),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || "Failed to send.");
-      setRefId(`EFFORT-INQ-${Math.floor(100000 + Math.random() * 900000)}`);
-      setFormSubmitted(true);
-    } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Failed to send. Please try again or email us directly.");
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   const mapsLink = `https://maps.google.com/?q=${encodeURIComponent(hqOffice.address)}`;
@@ -150,7 +113,7 @@ export default function ContactClient({ photo = null }: { photo?: string | null 
             </p>
             <div className="lux-rise mt-8 flex flex-col min-[420px]:flex-row gap-3" style={{ animationDelay: "330ms" }}>
               <a href="#message" className={`${goldBtn} px-7 py-3.5`}>
-                Send a Message <ArrowRight className="w-4 h-4" />
+                Call or Email Us <ArrowRight className="w-4 h-4" />
               </a>
               <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-amber-300/50 text-amber-100 font-extrabold px-7 py-3.5 hover:bg-amber-300/10 transition-colors">
                 <Phone className="w-4 h-4" /> Call {PHONE}
@@ -221,95 +184,48 @@ export default function ContactClient({ photo = null }: { photo?: string | null 
         </div>
       </section>
 
-      {/* ================= FORM + OFFICE ================= */}
+      {/* ================= CALL / EMAIL + OFFICE ================= */}
       <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Form */}
+          {/* Call or email us */}
           <div id="message" className="scroll-mt-20 lg:col-span-7 relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-white border border-[#e3cf94] shadow-[0_40px_90px_-55px_rgba(90,61,0,0.6)] p-5 sm:p-10">
             <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0b5d3f] via-[#d4a017] to-[#f7d774]" />
             <span className="inline-flex items-center gap-2 rounded-full border border-[#e3cf94] bg-[#f8f1df] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#7a5a12]">
-              <MessageSquare className="w-3.5 h-3.5" /> Send Us a Direct Message
+              <MessageSquare className="w-3.5 h-3.5" /> Call Us or Email Us
             </span>
             <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] [text-wrap:balance]">
-              Contact Our <span className="bg-gradient-to-r from-[#0b5d3f] via-[#a1781e] to-[#d4a017] bg-clip-text text-transparent">Program Team</span>
+              Talk to Our <span className="bg-gradient-to-r from-[#0b5d3f] via-[#a1781e] to-[#d4a017] bg-clip-text text-transparent">Program Team</span>
             </h2>
             <p className="mt-3 text-[#5a5240] leading-relaxed">
-              Fill out your details below and our team will get in touch with you within 24 business hours.
+              Phone us during office hours, or send us an email any time. CSR partnerships, volunteering, donations and 80G receipts, MoUs and media questions all come to the same desk.
             </p>
 
-            <div className="mt-8">
-              {formSubmitted ? (
-                <div className="lux-rise text-center py-8">
-                  <span className="mx-auto w-20 h-20 rounded-full p-[3px] bg-gradient-to-br from-[#fff3c4] via-[#d4a017] to-[#7a5a12] flex">
-                    <span className="w-full h-full rounded-full bg-[#062619] flex items-center justify-center">
-                      <CheckCircle2 className="w-9 h-9 text-amber-300" />
-                    </span>
-                  </span>
-                  <h3 className="mt-6 text-2xl sm:text-3xl font-extrabold">Inquiry Received Successfully!</h3>
-                  <p className="mt-3 max-w-md mx-auto text-[#5a5240] leading-relaxed">
-                    Thank you for contacting EFFORT NGO. A Program Officer handling <strong className="text-[#0b5d3f]">{formData.department}</strong> will reply to your message shortly.
-                  </p>
-                  <p className="mt-5 inline-block rounded-xl bg-[#f8f1df] border border-[#e3cf94] px-4 py-2 font-mono text-sm font-bold text-[#7a5a12]">
-                    Reference ID: {refId}
-                  </p>
-                  <div className="mt-7">
-                    <button type="button" onClick={() => setFormSubmitted(false)} className={`${greenBtn} px-7 py-3.5 text-sm cursor-pointer`}>
-                      Send Another Message
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="ct-name" className={label}>Full Name *</label>
-                      <input id="ct-name" type="text" required autoComplete="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. Ramesh Sharma" className={field} />
-                    </div>
-                    <div>
-                      <label htmlFor="ct-email" className={label}>Email Address *</label>
-                      <input id="ct-email" type="email" required autoComplete="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="e.g. ramesh@work.com" className={field} />
-                    </div>
-                  </div>
+            <div className="mt-8 grid sm:grid-cols-2 gap-4">
+              <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="group rounded-3xl bg-[#fbf8f0] border-2 border-[#ece0c0] hover:border-[#d4a017] p-5 sm:p-6 transition-colors">
+                <span className="w-12 h-12 rounded-2xl bg-[#062619] flex items-center justify-center">
+                  <Phone className="w-5 h-5 text-amber-300" />
+                </span>
+                <p className="mt-4 text-xs font-extrabold uppercase tracking-wider text-[#7a5a12]">Call us</p>
+                <p className="mt-1 text-xl font-extrabold text-[#0b5d3f] group-hover:text-[#a1781e] transition-colors">{PHONE}</p>
+                <p className="mt-1 text-sm text-[#5a5240]">Mon &ndash; Sat: 9:00 AM &ndash; 6:00 PM IST</p>
+              </a>
+              <a href={`mailto:${EMAIL}`} className="group rounded-3xl bg-[#fbf8f0] border-2 border-[#ece0c0] hover:border-[#d4a017] p-5 sm:p-6 transition-colors">
+                <span className="w-12 h-12 rounded-2xl bg-[#062619] flex items-center justify-center">
+                  <Mail className="w-5 h-5 text-amber-300" />
+                </span>
+                <p className="mt-4 text-xs font-extrabold uppercase tracking-wider text-[#7a5a12]">Email us</p>
+                <p className="mt-1 text-lg sm:text-xl font-extrabold text-[#0b5d3f] group-hover:text-[#a1781e] transition-colors break-all">{EMAIL}</p>
+                <p className="mt-1 text-sm text-[#5a5240]">We reply within 24 business hours</p>
+              </a>
+            </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="ct-phone" className={label}>Phone / Mobile Number *</label>
-                      <input id="ct-phone" type="tel" required autoComplete="tel" inputMode="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="e.g. +91 98765 43210" className={field} />
-                    </div>
-                    <div>
-                      <label htmlFor="ct-dept" className={label}>Department / Concern *</label>
-                      <div className="relative">
-                        <select id="ct-dept" value={formData.department} onChange={(e) => setFormData({ ...formData, department: e.target.value })} className={`${field} appearance-none pr-10 cursor-pointer`}>
-                          <option value="CSR & Corporate Alliances">CSR & Corporate Alliances (Form CSR-1)</option>
-                          <option value="Volunteering & Internships">Volunteering & Student Internships</option>
-                          <option value="Donation & 80G Tax Receipts">Donation & 80G Tax Exemption Receipts</option>
-                          <option value="Government & Academic MoUs">Government & Academic MoUs</option>
-                          <option value="General Inquiry">General Inquiry / Media Query</option>
-                        </select>
-                        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#a1781e]" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="ct-subject" className={label}>Subject Line *</label>
-                    <input id="ct-subject" type="text" required value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} placeholder="e.g. CSR Project Inquiry / 80G Tax Receipt Request" className={field} />
-                  </div>
-
-                  <div>
-                    <label htmlFor="ct-message" className={label}>Detailed Message *</label>
-                    <textarea id="ct-message" rows={5} required value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="Type your inquiry, proposal parameters, or question here..." className={`${field} resize-y`} />
-                  </div>
-
-                  {submitError && (
-                    <p role="alert" className="text-sm font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3">{submitError}</p>
-                  )}
-
-                  <button type="submit" disabled={submitting} className={`${greenBtn} w-full px-6 py-4 text-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait`}>
-                    <Send className="w-4 h-4 text-amber-300" /> {submitting ? "Sending..." : "Send Message To EFFORT Team"}
-                  </button>
-                </form>
-              )}
+            <div className="mt-6 flex flex-col min-[420px]:flex-row gap-3">
+              <a href={`tel:${PHONE.replace(/\s/g, "")}`} className={`${greenBtn} flex-1 px-6 py-4 text-sm`}>
+                <Phone className="w-4 h-4 text-amber-300" /> Call {PHONE}
+              </a>
+              <a href={`mailto:${EMAIL}`} className={`${goldBtn} flex-1 px-6 py-4 text-sm`}>
+                <Mail className="w-4 h-4" /> Email Us
+              </a>
             </div>
           </div>
 
@@ -377,7 +293,7 @@ export default function ContactClient({ photo = null }: { photo?: string | null 
                 <h4 className="font-extrabold">Need Urgent 80G Tax Receipt?</h4>
               </div>
               <p className="mt-3 text-[15px] text-[#5a5240] leading-relaxed">
-                If you made a contribution and require your official Section 80G tax exemption certificate, please mention your payment transaction ID in the subject line above for priority issue within 12 hours.
+                If you made a contribution and require your official Section 80G tax exemption certificate, please email us with your payment transaction ID in the subject line for priority issue within 12 hours.
               </p>
             </Reveal>
           </div>

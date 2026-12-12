@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import {
   Users,
@@ -13,7 +13,8 @@ import {
   Globe,
   ShieldCheck,
   Award,
-  Send,
+  Mail,
+  Phone,
   HelpCircle,
   ChevronDown,
   Handshake,
@@ -155,7 +156,7 @@ const faqs = [
   },
   {
     q: "How can an institution or university sign an MoU with EFFORT NGO?",
-    a: "We welcome formal MoUs with universities, government departments, and development institutes. Select 'Sign an MoU / Institutional Alliance' in the form below, and our leadership team will initiate formal discussions and MoU drafting.",
+    a: "We welcome formal MoUs with universities, government departments, and development institutes. Call us or email contact@effortindia.org, and our leadership team will initiate formal discussions and MoU drafting.",
   },
   {
     q: "Does EFFORT NGO provide third-party CSR impact evaluation reports?",
@@ -189,7 +190,7 @@ const phases = [
 ];
 
 const volunteerSteps = [
-  { title: "Submit Profile", desc: "Select skills & location" },
+  { title: "Email or Call Us", desc: "Share your skills & location" },
   { title: "Field Hub Match", desc: "Connect with State Coordinator" },
   { title: "30-Min Orientation", desc: "Learn ethics & ground protocol" },
   { title: "Ground Action", desc: "Field service & certificate" },
@@ -207,15 +208,17 @@ const complianceChips = [
 
 /* ---------------- shared styles ---------------- */
 
+const PHONE = "+91 99599 00081";
+const EMAIL = "contact@effortindia.org";
+const mailtoHref = (subject: string, body?: string) =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+
 const goldBtn =
   "lux-sheen relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e9b949] via-[#f7d774] to-[#d4a017] text-[#062619] font-extrabold shadow-[0_12px_28px_-10px_rgba(212,160,23,0.8)] hover:-translate-y-0.5 transition-transform";
 const greenBtn =
   "lux-sheen relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0b3d2a] to-[#062619] text-amber-100 font-extrabold shadow-[0_12px_26px_-12px_rgba(6,38,25,0.8)] hover:-translate-y-0.5 transition-transform";
 const eyebrowLight =
   "inline-flex items-center gap-2 rounded-full border border-[#e3cf94] bg-[#f8f1df] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-[#7a5a12]";
-const field =
-  "w-full px-4 py-3.5 rounded-2xl bg-[#fbf8f0] border-2 border-[#ece0c0] text-base sm:text-sm font-medium text-[#14120c] placeholder:text-[#a59a80] focus:outline-none focus:border-[#d4a017] focus:bg-white transition-colors";
-const label = "block text-xs font-extrabold uppercase tracking-wider text-[#3d3420] mb-2";
 
 // phone: swipe row · tablet+: grid
 const swipeRow = "-mx-4 px-4 sm:mx-0 sm:px-0 flex sm:grid gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-2 sm:pb-0 [scrollbar-width:none]";
@@ -224,44 +227,10 @@ const swipeCard = "snap-start shrink-0 w-[84%] sm:w-auto";
 export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }) {
   const [activePathway, setActivePathway] = useState<Pathway>("csr");
   const [selectedSkills, setSelectedSkills] = useState<string[]>(["Field Teaching & Literacy"]);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    organization: "",
-    role: "",
-    pathway: "Corporate CSR Partnership",
-    sector: "Sustainable Agriculture & IPM",
-    location: "",
-    message: "",
-  });
 
   const toggleSkill = (skill: string) => {
     setSelectedSkills((prev) => (prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setSubmitError(null);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ formType: "get-involved", ...formData, skills: selectedSkills }),
-      });
-      if (!res.ok) throw new Error((await res.json()).error || "Failed to send.");
-      setFormSubmitted(true);
-    } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Failed to send. Please try again or email us directly.");
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   const openPathway = (id: Pathway) => {
@@ -301,7 +270,7 @@ export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }
             </p>
             <div className="lux-rise mt-8 flex flex-col min-[420px]:flex-row gap-3" style={{ animationDelay: "320ms" }}>
               <a href="#application-form" className={`${goldBtn} px-7 py-3.5`}>
-                Initiate Partnership <ArrowRight className="w-4 h-4" />
+                Call or Email Us <ArrowRight className="w-4 h-4" />
               </a>
               <a href="#pathways" className="inline-flex items-center justify-center gap-2 rounded-full border border-amber-300/50 text-amber-100 font-extrabold px-7 py-3.5 hover:bg-amber-300/10 transition-colors">
                 Explore Pathways
@@ -422,11 +391,10 @@ export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }
                     <h3 className="mt-1 text-lg font-extrabold leading-snug text-[#14120c]">{opt.title}</h3>
                     <p className="mt-2 text-sm text-[#5a5240] leading-relaxed flex-1">{opt.desc}</p>
                     <a
-                      href="#application-form"
-                      onClick={() => setFormData((prev) => ({ ...prev, pathway: "Corporate CSR Partnership", sector: opt.title, message: `Sponsoring: ${opt.title} (${opt.budget})` }))}
+                      href={mailtoHref(`CSR sponsorship: ${opt.title}`, `We are interested in sponsoring: ${opt.title} (${opt.budget})`)}
                       className={`${greenBtn} mt-6 w-full px-4 py-3 text-sm`}
                     >
-                      Sponsor This Project <ArrowRight className="w-4 h-4 text-amber-300" />
+                      <Mail className="w-4 h-4 text-amber-300" /> Email to Sponsor This Project
                     </a>
                   </li>
                 ))}
@@ -485,11 +453,10 @@ export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }
                     <p className="mt-1 text-sm font-extrabold text-[#0b5d3f]">{mou.partner}</p>
                     <p className="mt-2 text-sm text-[#5a5240] leading-relaxed flex-1">{mou.scope}</p>
                     <a
-                      href="#application-form"
-                      onClick={() => setFormData((prev) => ({ ...prev, pathway: "Institutional & Govt Alliance", message: `Interested in: ${mou.type}` }))}
+                      href={mailtoHref(`MoU enquiry: ${mou.type}`)}
                       className={`${greenBtn} mt-6 w-full px-4 py-3 text-sm`}
                     >
-                      Initiate MoU Request <ArrowRight className="w-4 h-4 text-amber-300" />
+                      <Mail className="w-4 h-4 text-amber-300" /> Email Us About an MoU
                     </a>
                   </li>
                 ))}
@@ -568,11 +535,10 @@ export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }
 
               <div className="text-center">
                 <a
-                  href="#application-form"
-                  onClick={() => setFormData((prev) => ({ ...prev, pathway: "Grassroots Volunteer", message: `Selected Skills: ${selectedSkills.join(", ")}` }))}
+                  href={mailtoHref("Volunteering with EFFORT NGO", `Skills I can offer: ${selectedSkills.join(", ")}`)}
                   className={`${goldBtn} px-7 py-4 text-sm`}
                 >
-                  Proceed to Volunteer Application <ArrowRight className="w-4 h-4" />
+                  <Mail className="w-4 h-4" /> Email Us Your Skills
                 </a>
               </div>
             </div>
@@ -610,11 +576,10 @@ export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }
                       <h3 className="mt-1 text-base font-extrabold leading-snug">{proj.title}</h3>
                       <p className="mt-2 text-sm text-[#5a5240] leading-relaxed flex-1">{proj.desc}</p>
                       <a
-                        href="#application-form"
-                        onClick={() => setFormData((prev) => ({ ...prev, pathway: "Adopt an Impact Project", message: `Sponsoring: ${proj.title}` }))}
+                        href={mailtoHref(`Adopt a project: ${proj.title}`)}
                         className={`${goldBtn} mt-6 w-full px-4 py-3 text-sm`}
                       >
-                        Adopt This Project <ArrowRight className="w-4 h-4" />
+                        <Mail className="w-4 h-4" /> Email to Adopt This Project
                       </a>
                     </div>
                   </li>
@@ -625,7 +590,7 @@ export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }
         </div>
       </section>
 
-      {/* ================= APPLICATION FORM ================= */}
+      {/* ================= CALL / EMAIL ================= */}
       <section id="application-form" className="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="grid lg:grid-cols-12 rounded-[32px] sm:rounded-[40px] overflow-hidden border border-[#e3cf94] bg-white shadow-[0_40px_90px_-50px_rgba(90,61,0,0.6)]">
           {/* Left: dark intro panel */}
@@ -637,24 +602,14 @@ export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }
             )}
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-[#03140d]/70 via-[#03140d]/85 to-[#03140d]" />
             <p className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-300/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-amber-200">
-              <Send className="w-3.5 h-3.5" /> Direct Collaboration Inquiry
+              <Handshake className="w-3.5 h-3.5" /> Call Us or Email Us
             </p>
             <h2 className="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] [text-wrap:balance]">
-              Initiate Partnership / <span className="lux-gold-text">Application Query</span>
+              Start a Partnership / <span className="lux-gold-text">Talk to Our Team</span>
             </h2>
             <p className="mt-4 text-emerald-50/75 leading-relaxed">
-              Submit your project preferences below and our senior alliance lead will email you our proposal decks within 24 hours.
+              Phone or email us about CSR projects, MoUs, volunteering or adopting a project. Tell us what interests you and our senior alliance lead will send you our proposal decks within 24 hours.
             </p>
-            <dl className="mt-8 space-y-3">
-              <div className="rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3">
-                <dt className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Partnership Category</dt>
-                <dd className="mt-0.5 font-bold">{formData.pathway}</dd>
-              </div>
-              <div className="rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3">
-                <dt className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Target Sector</dt>
-                <dd className="mt-0.5 font-bold break-words">{formData.sector}</dd>
-              </div>
-            </dl>
             <ul className="mt-8 hidden lg:flex flex-wrap gap-2">
               {["80G Tax Exempt", "FCRA Registered", "MCA Form CSR-1 (CSR00034988)"].map((c) => (
                 <li key={c} className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/10 border border-amber-300/30 px-3 py-1 text-xs font-bold text-amber-100">
@@ -664,100 +619,34 @@ export default function GetInvolvedClient({ photos = [] }: { photos?: string[] }
             </ul>
           </div>
 
-          {/* Right: form */}
-          <div className="lg:col-span-7 p-5 sm:p-10">
-            {formSubmitted ? (
-              <div className="lux-rise h-full flex flex-col items-center justify-center text-center py-10">
-                <span className="w-20 h-20 rounded-full p-[3px] bg-gradient-to-br from-[#fff3c4] via-[#d4a017] to-[#7a5a12]">
-                  <span className="w-full h-full rounded-full bg-[#062619] flex items-center justify-center">
-                    <CheckCircle2 className="w-9 h-9 text-amber-300" />
-                  </span>
+          {/* Right: call / email */}
+          <div className="lg:col-span-7 p-5 sm:p-10 flex flex-col justify-center">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="group rounded-3xl bg-[#fbf8f0] border-2 border-[#ece0c0] hover:border-[#d4a017] p-5 sm:p-6 transition-colors">
+                <span className="w-12 h-12 rounded-2xl bg-[#062619] flex items-center justify-center">
+                  <Phone className="w-5 h-5 text-amber-300" />
                 </span>
-                <h3 className="mt-6 text-2xl sm:text-3xl font-extrabold text-[#14120c]">Partnership Inquiry Submitted!</h3>
-                <p className="mt-3 max-w-md text-[#5a5240] leading-relaxed">
-                  Thank you for reaching out to EFFORT NGO. A Senior Program Lead will contact you regarding <strong className="text-[#0b5d3f]">{formData.pathway}</strong>.
-                </p>
-                <button type="button" onClick={() => setFormSubmitted(false)} className={`${greenBtn} mt-8 px-7 py-3.5 text-sm cursor-pointer`}>
-                  Submit Another Inquiry
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="gi-name" className={label}>Company / Representative Name *</label>
-                    <input id="gi-name" type="text" required autoComplete="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. Ramesh Sharma" className={field} />
-                  </div>
-                  <div>
-                    <label htmlFor="gi-role" className={label}>Designation / Role</label>
-                    <input id="gi-role" type="text" autoComplete="organization-title" value={formData.role} onChange={(e) => setFormData({ ...formData, role: e.target.value })} placeholder="e.g. CSR Director / Program Head" className={field} />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="gi-email" className={label}>Contact Email *</label>
-                    <input id="gi-email" type="email" required autoComplete="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="e.g. csr@company.com" className={field} />
-                  </div>
-                  <div>
-                    <label htmlFor="gi-phone" className={label}>Phone / Mobile Number *</label>
-                    <input id="gi-phone" type="tel" required autoComplete="tel" inputMode="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="e.g. +91 98765 43210" className={field} />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="gi-pathway" className={label}>Partnership Category *</label>
-                    <div className="relative">
-                      <select id="gi-pathway" value={formData.pathway} onChange={(e) => setFormData({ ...formData, pathway: e.target.value })} className={`${field} appearance-none pr-10 cursor-pointer`}>
-                        <option value="Corporate CSR Partnership">Corporate CSR Partnership (Form CSR-1)</option>
-                        <option value="Institutional & Govt Alliance">Institutional & Govt Alliance (MoU)</option>
-                        <option value="Adopt an Impact Project">Adopt an Impact Project (80G Giving)</option>
-                        <option value="Grassroots Volunteer">Grassroots On-Field Volunteer</option>
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#a1781e]" />
-                    </div>
-                  </div>
-                  <div>
-                    <label htmlFor="gi-sector" className={label}>Target Sector</label>
-                    <div className="relative">
-                      <select id="gi-sector" value={formData.sector} onChange={(e) => setFormData({ ...formData, sector: e.target.value })} className={`${field} appearance-none pr-10 cursor-pointer`}>
-                        {/* a sponsorship card may preset a project title as the sector */}
-                        {!["Sustainable Agriculture & IPM", "Natural Resource Management & Watershed", "Women SHGs & FPO Cooperatives", "Child Development & Education", "Community Health & Safe WASH"].includes(formData.sector) && (
-                          <option value={formData.sector}>{formData.sector}</option>
-                        )}
-                        <option value="Sustainable Agriculture & IPM">Sustainable Agriculture & IPM</option>
-                        <option value="Natural Resource Management & Watershed">Natural Resource Management & Watershed</option>
-                        <option value="Women SHGs & FPO Cooperatives">Women SHGs & FPO Cooperatives</option>
-                        <option value="Child Development & Education">Child Development & Education</option>
-                        <option value="Community Health & Safe WASH">Community Health & Safe WASH</option>
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#a1781e]" />
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="gi-message" className={label}>Detailed Partnership Parameters / Budget Query</label>
-                  <textarea
-                    id="gi-message"
-                    rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Sponsor targets, geographic preferences (states/districts), budget parameters, or corporate CSR mandate..."
-                    className={`${field} resize-y`}
-                  />
-                </div>
-
-                {submitError && (
-                  <p role="alert" className="text-sm font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3">{submitError}</p>
-                )}
-
-                <button type="submit" disabled={submitting} className={`${greenBtn} w-full px-6 py-4 text-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait`}>
-                  <Send className="w-4 h-4 text-amber-300" /> {submitting ? "Submitting..." : "Submit Corporate / Partnership Inquiry"}
-                </button>
-              </form>
-            )}
+                <p className="mt-4 text-xs font-extrabold uppercase tracking-wider text-[#7a5a12]">Call us</p>
+                <p className="mt-1 text-xl font-extrabold text-[#0b5d3f] group-hover:text-[#a1781e] transition-colors">{PHONE}</p>
+                <p className="mt-1 text-sm text-[#5a5240]">Mon &ndash; Sat: 9:00 AM &ndash; 6:00 PM IST</p>
+              </a>
+              <a href={mailtoHref("Partnership enquiry - EFFORT NGO")} className="group rounded-3xl bg-[#fbf8f0] border-2 border-[#ece0c0] hover:border-[#d4a017] p-5 sm:p-6 transition-colors">
+                <span className="w-12 h-12 rounded-2xl bg-[#062619] flex items-center justify-center">
+                  <Mail className="w-5 h-5 text-amber-300" />
+                </span>
+                <p className="mt-4 text-xs font-extrabold uppercase tracking-wider text-[#7a5a12]">Email us</p>
+                <p className="mt-1 text-lg sm:text-xl font-extrabold text-[#0b5d3f] group-hover:text-[#a1781e] transition-colors break-all">{EMAIL}</p>
+                <p className="mt-1 text-sm text-[#5a5240]">Share your sector, location and budget</p>
+              </a>
+            </div>
+            <div className="mt-6 flex flex-col min-[420px]:flex-row gap-3">
+              <a href={`tel:${PHONE.replace(/\s/g, "")}`} className={`${greenBtn} flex-1 px-6 py-4 text-sm`}>
+                <Phone className="w-4 h-4 text-amber-300" /> Call {PHONE}
+              </a>
+              <a href={mailtoHref("Partnership enquiry - EFFORT NGO")} className={`${goldBtn} flex-1 px-6 py-4 text-sm`}>
+                <Mail className="w-4 h-4" /> Email Us
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   Sparkles,
   BookOpen,
@@ -18,8 +18,6 @@ import {
   Newspaper,
   Tag,
   X,
-  Mail,
-  Send,
   ShieldCheck,
   ChevronRight,
 } from "lucide-react";
@@ -28,8 +26,6 @@ export default function NewsClient() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedArticle, setSelectedArticle] = useState<any | null>(null);
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
 
   {/* Live Ticker Updates */}
   const liveTickerItems = [
@@ -151,11 +147,6 @@ Key Achievements:
     );
 
   const featuredStory = newsItems.find((item) => item.featured) || newsItems[0];
-
-  const handleNewsletter = (e: React.FormEvent) => {
-    e.preventDefault();
-    setNewsletterSubmitted(true);
-  };
 
   return (
     <div className="min-h-screen bg-[#fcf8f0] text-[#221c0c] relative overflow-hidden">
@@ -391,44 +382,6 @@ Key Achievements:
           </div>
         </div>
       )}
-
-      {/* --- EDITORIAL NEWSLETTER DISPATCH BOX --- */}
-      <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="rounded-[40px] p-8 sm:p-12 bg-gradient-to-br from-[#1a140b] to-[#271d10] text-white border-2 border-[#d4af6a]/60 shadow-2xl text-center space-y-6">
-          <div className="w-12 h-12 rounded-2xl bg-[#d4af6a]/20 border border-[#d4af6a]/50 text-[#f7e4a3] flex items-center justify-center mx-auto">
-            <Mail className="w-6 h-6" />
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-[#f7e4a3]">
-            Subscribe to EFFORT Field Dispatches
-          </h3>
-          <p className="text-xs sm:text-sm text-stone-300 max-w-lg mx-auto font-medium leading-relaxed">
-            Receive monthly updates on watershed progress, Direct Seeded Rice (DSR) impact metrics, FPO achievements, and official press releases directly in your inbox.
-          </p>
-
-          {newsletterSubmitted ? (
-            <div className="p-4 rounded-2xl bg-emerald-900/80 border border-emerald-500/50 text-emerald-300 text-xs font-black animate-fade-in max-w-md mx-auto">
-              ✓ Subscribed Successfully! Thank you for following EFFORT's ground journey.
-            </div>
-          ) : (
-            <form onSubmit={handleNewsletter} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="Enter your corporate or personal email..."
-                className="flex-1 px-5 py-3.5 rounded-full bg-stone-900/90 border border-stone-700 text-xs font-medium text-white placeholder-stone-400 focus:outline-none focus:border-[#d4af6a]"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3.5 rounded-full bg-[#d4af6a] text-slate-950 font-black text-xs uppercase tracking-wider hover:bg-amber-300 transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-              >
-                Subscribe <Send className="w-3.5 h-3.5" />
-              </button>
-            </form>
-          )}
-        </div>
-      </section>
 
       {/* --- STATUTORY ACCREDITATION FOOTER --- */}
       <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
