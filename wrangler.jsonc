@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "effort-india-website",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference, needed by the OpenNext cache. Must match "name" above.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "effort-india-website" }
+  ],
+  "r2_buckets": [
+    // Cache of rendered pages (not the photos — those stay in the effort-india-media bucket).
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "effort-india-website-cache" }
+  ],
+  // next/image resizing through Cloudflare Images.
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}
